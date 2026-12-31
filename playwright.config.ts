@@ -1,6 +1,14 @@
 import 'dotenv/config';
 import { defineConfig } from '@playwright/test';
 
+const authHeaders: Record<string, string> = {};
+if (process.env.API_TOKEN) {
+  authHeaders['Authorization'] = `Bearer ${process.env.API_TOKEN}`;
+}
+if (process.env.API_KEY) {
+  authHeaders['x-api-key'] = process.env.API_KEY;
+}
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -10,6 +18,7 @@ export default defineConfig({
     extraHTTPHeaders: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
+      ...authHeaders,
     },
   },
   projects: [
